@@ -1,301 +1,263 @@
-# Welcome to React World
+# Welcome to React — Food Ordering App and React Notes
 
-Welcome to the React World! This guide will walk you through essential tools, concepts, and practices for working with React and its ecosystem.
+A learning project: a Swiggy-style restaurant listing app built with React 18, React Router, Tailwind CSS and Parcel, plus a set of study notes covering core React and web-development concepts.
 
----
+## Overview
 
-## Extensions
+This repository was built while learning React from the ground up. The app lists restaurants from Swiggy's public web listing API, lets you search and filter them, and opens a menu page for each restaurant. Along the way it practises the fundamentals: functional components, props, state and effects, custom hooks, client-side routing, lazy loading and shimmer loading states.
 
-<!-- Here are some helpful **VS Code extensions** for React development: -->
+The second half of this README is the study guide written during the course, kept here as a quick reference.
 
-1. **Better Comments** – Improves code commenting with different colors and styles.
-2. **Bracket Pair Colorization Toggler** – Adds color to matching brackets for better readability.
-3. **ES7+ React/Redux** – Provides code snippets for React, Redux, and ES7+ features.
-4. **Gitlens** – Enhances Git capabilities within VS Code, making it easier to visualize code history.
-5. **Prettier** – Automatically formats your code to ensure consistency and readability.
-6. **vscode-icons** – Adds icons to files and folders in VS Code for better visual identification.
+> This is a practice project. It calls Swiggy's public web endpoints directly from the browser for learning purposes, so the listing and menu pages depend on those endpoints being reachable (browser CORS rules may block them).
 
----
+## Features
 
-## What is React?
+- Restaurant listing fetched from a live API, rendered as reusable `RestaurantCard` components
+- Search by restaurant name and a "Top Rated" filter (rating above 4.5)
+- Dynamic route `/restaurant/:resId` with a menu page built on a custom `useRestaurantMenu` hook
+- Shimmer placeholder while data loads
+- `useOnlineStatus` custom hook that shows a message when the browser goes offline
+- Nested routes with a shared header and footer layout and a custom error page (`useRouteError`)
+- Code splitting: the About and Grocery pages are lazy-loaded with `React.lazy` and `Suspense`
+- Tailwind CSS styling through PostCSS
 
-**React** is a JavaScript library developed by Facebook for building user interfaces, specifically for single-page applications (SPAs). It allows developers to:
+## Tech stack
 
-- Create **reusable UI components**.
-- Efficiently update and render components with changing data using the **virtual DOM**.
+| Area | Technology |
+| --- | --- |
+| UI | React 18, ReactDOM |
+| Routing | React Router DOM 6 (`createBrowserRouter`) |
+| Styling | Tailwind CSS 3, PostCSS |
+| Bundler | Parcel 2 |
 
----
+## Project structure
 
-## What is ReactDOM?
-
-**ReactDOM** is a package providing **DOM-specific methods** used in web applications built with React. It allows React components to be:
-
-- Rendered in the browser.
-- Updated dynamically as the application state changes.
-
----
-
-## Difference Between Library and Framework
-
-### Library
-
-- A collection of pre-written code that provides specific functionality or utilities.
-- Developers call specific functions to perform tasks.
-  
-### Framework
-
-- A more structured platform offering a foundation for application development.
-- Defines architecture and often enforces a code structure.
-
----
-
-## What is a CDN?
-
-**CDN (Content Delivery Network)** is a network of geographically distributed servers that:
-
-- Deliver web content (e.g., images, scripts, videos) efficiently.
-- Reduce latency and improve load times by serving content from servers closest to users.
-
----
-
-## What is NPM?
-
-**NPM (Node Package Manager)** is:
-
-- A package manager for JavaScript.
-- Used to install, share, and manage packages (libraries or modules) for Node.js projects.
-
-### Common Commands:
-```bash
-# Initialize a new project
-npm init
-
-# Install a package
-npm install <package-name>
-
-# Install a package as a dev dependency
-npm install <package-name> --save-dev
+```
+App.js                     root component, router and lazy-loaded routes
+index.html                 Parcel entry page
+index.css                  global and Tailwind styles
+src/
+  components/
+    Header.js, Footer.js   layout and navigation
+    Body.js                restaurant list, search and filter
+    RestaurantCard.js      single restaurant card
+    RestaurantMenu.js      menu page for one restaurant
+    Shimmer.js             loading placeholder
+    About.js, Contact.js, Cart.js, Grocery.js
+    Error.js               routing error page
+  utils/
+    useRestaurantMenu.js   custom hook that fetches a menu
+    useOnlineStatus.js     custom hook for online / offline state
+    utility.js             image and API URL constants
+    mockdata.js            sample restaurant data
+assets/logo/               app logo
 ```
 
-## What is package.json?
+## Getting started
 
-**package.json** is a JSON file in a Node.js project that contains metadata about the project and its dependencies. It includes:
+```bash
+git clone https://github.com/sulthanularief148/Welcome-To-React.git
+cd Welcome-To-React
+npm install
+npm start
+```
 
-- Project name, version, author, and description.
-- Scripts for automating tasks (e.g., build, start).
-- Dependencies and devDependencies, specifying the libraries needed for the project to run or develop.
+Parcel serves the app at http://localhost:1234.
 
-## What is a Bundler?
+| Command | Description |
+| --- | --- |
+| `npm start` | Start the Parcel dev server with hot module replacement |
+| `npm run build` | Create a production build in `dist/` |
 
-A **bundler** is a tool that takes multiple JavaScript files and dependencies, combines them into a single (or a few) optimized files for the browser. It also minifies code and optimizes performance. Common bundlers include **Webpack**, **Parcel**, **Rollup**, and **Vite**.
+## License
 
-## Types of Dependencies
+ISC (as declared in `package.json`).
 
-### **Normal Dependency**:
+---
 
-- Packages that are essential for the application to run in production (e.g., React, Express).
+# React study notes
 
-### **Dev Dependency**:
+## Recommended VS Code extensions
 
-- Packages that are needed only during development or testing (e.g., Babel, Webpack). These are not required in production.
+1. **Better Comments** — colour-coded comments.
+2. **Bracket Pair Colorization Toggler** — colours matching brackets.
+3. **ES7+ React/Redux snippets** — snippets for React, Redux and modern JavaScript.
+4. **GitLens** — richer Git history inside VS Code.
+5. **Prettier** — automatic, consistent formatting.
+6. **vscode-icons** — file and folder icons.
 
-## **what is package.lock.json?**
+## React and ReactDOM
 
-- package-lock.json is an automatically generated file in a Node.js project that locks the versions of the dependencies installed.
-- It is created when you run npm install and records the exact version of each package, including all of its dependencies, ensuring consistent installations across different environments or systems.
+- **React** is a JavaScript library from Meta for building user interfaces, especially single-page applications. It lets you build reusable components and updates the screen efficiently through the virtual DOM.
+- **ReactDOM** provides the DOM-specific methods that render React components in the browser and keep them updated as state changes.
 
-## **What is Nodemodules?**
+## Library vs framework
 
-- This folder is created when you run npm install, and it contains both the project's direct dependencies (listed in package.json) and their sub-dependencies (i.e., dependencies of dependencies).
+- **Library** — a collection of code you call when you need it; you stay in control of the application's structure.
+- **Framework** — a foundation that defines the architecture and calls your code; it usually enforces a structure.
 
-## **What is Transitive Dependency?**
+## CDN
 
-- A transitive dependency is a dependency of a dependency in your project. In other words, it is not a direct dependency, but rather a package that gets installed as a result of installing another package. These dependencies are automatically included in your project by the package manager
+A **Content Delivery Network** is a network of distributed servers that delivers content (images, scripts, videos) from the location closest to the user, reducing latency and load time.
 
-## Difference Between Caret (^) and Tilde (~)
+## npm, package.json and package-lock.json
 
-### **Caret (^)**:
+- **npm** is the package manager for JavaScript, used to install, share and manage packages.
+- **package.json** holds project metadata, scripts, and the `dependencies` and `devDependencies` the project needs.
+- **package-lock.json** is generated by `npm install` and locks the exact version of every installed package, so installs are identical across machines.
+- **node_modules** contains the installed packages and all of their sub-dependencies.
 
-- `^1.2.3` will match any version from `1.2.3` to `<2.0.0`. It allows minor and patch updates but prevents major updates.
+```bash
+npm init                                  # create a new project
+npm install <package-name>                # add a dependency
+npm install <package-name> --save-dev     # add a dev dependency
+```
 
-### **Tilde (~)**:
+### Types of dependencies
 
-- `~1.2.3` will match any version from `1.2.3` to `<1.3.0`. It only allows patch updates and prevents both minor and major updates.
+- **Dependencies** — needed to run the app in production (for example React).
+- **Dev dependencies** — needed only for development and builds (for example Parcel, Babel).
+- **Transitive dependencies** — dependencies of your dependencies, installed automatically.
 
-## What is Parcel?
+### Caret (^) vs tilde (~)
 
-**Parcel** is a fast, zero-configuration JavaScript bundler that simplifies the process of building web applications. Key features include:
-`https://parceljs.org`
+- `^1.2.3` accepts any version from `1.2.3` up to, but not including, `2.0.0` (minor and patch updates).
+- `~1.2.3` accepts any version from `1.2.3` up to, but not including, `1.3.0` (patch updates only).
 
-- **Dev Build** – Simplifies the development build process.
-- **Local Server** – Built-in server for running the app locally.
-- **HMR (Hot Module Replacement)** – Allows live reloading and fast development iterations.
-- **File Watching Algorithm** – Written in C++ for optimal performance.
-- **Caching** – Faster builds by caching files.
-- **Image Optimization** – Automatically optimizes image assets.
-- **Minification** – Compresses files for production.
-- **Bundling** – Combines multiple files into one optimized file.
-- **Compressing** – Reduces file size for quicker downloads.
-- **Consistent Hashing** – Ensures consistent file hashing for better caching.
-- **Code Splitting** – Splits code into smaller, more efficient bundles.
-- **Differential Bundling** – Supports older browsers with separate bundles.
-- **Diagnostic & Error Handling** – Provides clear error messages and diagnostic tools.
-- **HTTPS** – Supports secure connections in development.
-- **Tree Shaking** – Removes unused code to reduce bundle size.
-- **Different Dev and Prod Bundles** – Separates development and production builds for optimized performance.
+## Bundlers and Parcel
 
-## What is Type Module in Script Tag and Why?
-- The type="module" attribute in the<```script>``` tag specifies that the script should be treated as an ECMAScript module. Modules are JavaScript files that can import and export functionality, enabling modular and reusable code. Modern browsers support ES modules, allowing features like scoped variables and asynchronous loading.
-## What is BrowserList?
-- **Browserslist** is a tool used in modern web development to specify which browsers a project should support. It works with tools like Babel, Autoprefixer, and others to ensure compatibility with the specified browsers. Configuration is done in a browserslist file or within package.json.
+A **bundler** combines many JavaScript files and dependencies into a few optimised files for the browser. Common bundlers are Webpack, Parcel, Rollup and Vite.
+
+**Parcel** (https://parceljs.org) is a zero-configuration bundler. It provides:
+
+- a development build and a local dev server
+- Hot Module Replacement (HMR) and a fast file watcher written in C++
+- caching for faster rebuilds
+- image optimisation, minification and compression
+- consistent hashing for better browser caching
+- code splitting and tree shaking
+- differential bundling for older browsers
+- clear diagnostics and error messages
+- HTTPS in development
+- separate development and production bundles
+
+## `type="module"` in a script tag
+
+`<script type="module">` tells the browser to treat the file as an ECMAScript module, so it can use `import` and `export`, has its own scope and loads asynchronously.
+
+## Browserslist
+
+**Browserslist** declares which browsers a project supports. Tools such as Babel and Autoprefixer read it to decide how much to transform the code. It is configured in a `.browserslistrc` file or in `package.json`, for example:
+
+```
 > 1%
 last 2 versions
 not dead
+```
 
-## What is ReactElement and HTML Element?
-- **ReactElement:** An immutable representation of a UI component in React. It’s created by calling React.createElement or using JSX syntax.
-- **HTMLElement:** A DOM object representing an element on a webpage, directly managed by the browser.
-# React and Web Development Concepts
+## JSX, Babel and Webpack
 
-## What is JSX?
-- JSX stands for JavaScript XML. It is a syntax extension for JavaScript that allows you to write HTML directly within JavaScript. JSX makes it easier to write and add HTML in React. Each JSX element is just syntactic sugar for calling `React.createElement()`.
+- **JSX** (JavaScript XML) lets you write HTML-like markup inside JavaScript. Each JSX element is syntactic sugar for `React.createElement()`.
+- **Babel** compiles modern JavaScript and JSX into code that older browsers understand.
+- **Webpack** is a module bundler that turns modules and their dependencies into static assets.
 
-## What is Babel?
-- Babel is a JavaScript compiler that converts ECMAScript 2015+ code into a backwards-compatible version of JavaScript. It allows you to use the latest features of JavaScript without worrying about browser support.
+## React element vs HTML element
 
-## What is Webpack?
-- Webpack is a module bundler for JavaScript applications. It takes modules with dependencies and generates static assets representing those modules. Webpack can transform, bundle, or package any resource or asset.
+- **React element** — an immutable, lightweight object describing UI, created with JSX or `React.createElement`.
+- **HTML element** — a real DOM node managed by the browser.
 
-## What is a Component?
-- A component in React is a reusable piece of UI. It can be a class or a function that optionally accepts inputs (props) and returns a React element that describes how a section of the UI should appear.
+## Components, composition and props
 
-## What is Component Composition?
-- Component composition is the process of combining multiple components to create a more complex UI. It allows for better code reuse and organization by breaking down the UI into smaller, manageable pieces.
+- A **component** is a reusable piece of UI: a function (or class) that takes props and returns React elements.
+- **Component composition** combines small components into larger ones.
+- **Props** are read-only inputs passed from a parent to a child component.
+- **Object destructuring** is often used to read props and state values, for example `const { name, rating } = props`.
 
-## What are Props?
-- Props (short for properties) are read-only attributes used to pass data from one component to another in React. They allow components to be dynamic and reusable by providing them with different data.
+## Config-driven UI
 
-## What is an API?
-- An API (Application Programming Interface) is a set of rules and protocols for building and interacting with software applications. It defines the methods and data structures that developers can use to interact with the software.
+A **config-driven UI** is rendered from data or configuration (often sent by a backend) rather than hard-coded layouts, so the same components can show different content, for example different offers per city.
 
-## What is Conflict Driven UI?
-- Conflict Driven UI is a design approach where the UI adapts based on conflicts or changes in the application's state. It ensures that the UI remains consistent and responsive to user interactions and data changes.
+## Rendering
 
-## What is Render and Re-render in React?
-- Render is the process of creating a representation of the UI based on the current state and props. Re-render occurs when the state or props of a component change, causing React to update the UI to reflect the new data.
+- **Render** — React builds the UI from the current props and state.
+- **Re-render** — when state or props change, React runs the component again and updates the UI. Whenever a state variable changes, React triggers the reconciliation cycle.
+- **Conditional rendering** — showing different elements with `if`, ternaries or `&&`.
+- **Keys** — a unique, stable `key` on each list item helps React track which items were added, removed or changed.
 
-## What is Object Destructuring in React?
-- Object destructuring is a JavaScript feature that allows you to extract properties from objects and assign them to variables. In React, it is commonly used to extract props or state values for easier access.
+## Hooks
 
-## What are Key Props in React?
-- Key props are special attributes used to identify elements in a list. They help React optimize rendering by keeping track of which items have changed, been added, or removed. Keys should be unique and stable.
+Hooks let function components use state and other React features.
 
-## What is Conditional Rendering in React?
-- Conditional rendering in React allows you to render different components or elements based on certain conditions. It can be achieved using JavaScript conditional statements like `if`, `else`, and ternary operators.
+### useState
 
-## What are Hooks?
-- Hooks are functions that let you use state and other React features in functional components. They provide a way to manage state, side effects, and other React functionalities without using class components.
+- Returns the current state value and a function to update it.
+- Create state variables only inside the component, at the top level.
+- Never call a hook inside conditions, loops, `switch` statements or nested functions.
 
-## What is useState Hook in React?
-- The `useState` hook is a function that allows you to add state to functional components. It returns an array with the current state value and a function to update it.
+### useEffect
 
-## What is useEffect Hook in React?
-- The `useEffect` hook is a function that lets you perform side effects in functional components. It runs after the component renders and can be used for tasks like data fetching, subscriptions, and manually changing the DOM.
-- `useEffect` is called after every render of the component.
-- Dependency array changes the behaviour of the render. if empty dependenct is called only initial render
+- Runs side effects (data fetching, subscriptions, manual DOM work) after the component renders.
+- With no dependency array it runs after every render.
+- With an empty array `[]` it runs only after the first render.
+- With dependencies it runs again whenever one of them changes.
 
-## What is Dependency Array?
-- The dependency array is an optional second argument to the `useEffect` hook. It specifies the variables that the effect depends on. The effect will only re-run if one of the dependencies changes.
+### Custom hooks
 
-## What is Reconciliation Algorithm?
-- The reconciliation algorithm is a process used by React to update the UI efficiently. It compares the current state of the UI with the new state and determines the minimal number of changes needed to update the UI.
+A custom hook is a function whose name starts with `use` and that reuses hook logic across components, for example `useRestaurantMenu` and `useOnlineStatus` in this project.
 
-## What is React Fiber?
-- React Fiber is a reimplementation of React's core algorithm for rendering. It improves the performance and responsiveness of React applications by breaking rendering work into smaller units and spreading it out over multiple frames.
+## Virtual DOM, reconciliation and Fiber
 
-## What is Diff Algorithm?
-- The diff algorithm is a technique used by React to compare the current and new virtual DOM trees. It identifies the differences and updates only the parts of the DOM that have changed, making the rendering process more efficient.
+- **DOM** — the browser's tree representation of the page.
+- **Virtual DOM** — a lightweight in-memory copy of the UI that React uses to work out what changed.
+- **Diff algorithm** — compares the old and new virtual DOM trees to find the differences.
+- **Reconciliation** — the process of applying the minimum set of changes to the real DOM.
+- **React Fiber** — React's reimplemented core (since React 16) that splits rendering work into small units so it can be paused, prioritised and resumed.
+- **DOM mutation** — any change to the DOM (adding, removing or modifying nodes).
 
-## What is Virtual DOM?
-- The virtual DOM is an in-memory representation of the real DOM. React uses it to optimize rendering by updating only the parts of the DOM that have changed, rather than re-rendering the entire UI.
+React is fast because it batches work and updates only the parts of the real DOM that actually changed.
 
-## What is DOM?
-- The DOM (Document Object Model) is a programming interface for web documents. It represents the structure of a document as a tree of nodes, allowing developers to manipulate the content and structure of web pages.
+## Monolith vs microservices
 
-## Difference between DOM and Virtual DOM?
-- The DOM is the actual representation of the web page in the browser, while the virtual DOM is a lightweight copy of the DOM used by React to optimize rendering. The virtual DOM allows React to update only the parts of the DOM that have changed, improving performance.
+- **Monolithic architecture** — the whole application is built and deployed as one unit. Simple to start, harder to scale and maintain as it grows.
+- **Microservices architecture** — the application is split into small independent services that communicate over the network. More scalable and flexible, but more complex to run.
 
-## What is DOM Mutation?
-- DOM mutation refers to changes made to the DOM, such as adding, removing, or modifying elements. React uses the virtual DOM to efficiently manage and apply these changes to the real DOM.
+## APIs
 
-## What is Monolithic Architecture?
-- Monolithic architecture is a software design pattern where all components of an application are tightly coupled and run as a single unit. It can be simpler to develop and deploy but may become difficult to maintain and scale as the application grows.
+An **API** (Application Programming Interface) is a set of rules that lets one piece of software talk to another, such as a frontend requesting restaurant data from a server.
 
-## What is Microservices Architecture?
-- Microservices architecture is a design pattern where an application is composed of small, independent services that communicate with each other. It allows for better scalability, maintainability, and flexibility but can be more complex to develop and manage.
+## Routing
 
-## Why is React Fast and Where?
-- React is fast because it uses the virtual DOM to optimize rendering. By updating only the parts of the DOM that have changed, React minimizes the number of DOM manipulations, which are typically slow operations. This makes React applications more responsive and efficient.
+- **Router** — maps URLs to the components that should be shown.
+- **React Router DOM** — the routing library for React web apps (`createBrowserRouter`, `RouterProvider`, `Outlet`, `Link`).
+- **useRouteError** — a hook that returns the error caught by a route's `errorElement`, used to show a custom error page.
+- **Static routing** — routes are fixed at build time.
+- **Dynamic routing** — routes contain parameters resolved at runtime:
 
-## What is Conflict Driven UI?
-- Conflict Driven UI is a design approach where the UI adapts based on conflicts or changes in the application's state. It ensures that the UI remains consistent and responsive to user interactions and data changes.
+```jsx
+<Route path="/product/:id" element={<Product />} />
+const { id } = useParams();
+```
 
-Note:
-- Whenever the state variable changes, React will re-render the component (React triggers the reconciliation cycle).
+- **Client-side routing** — the browser changes the view without requesting a new HTML page.
+- **Server-side routing** — each URL request returns a new HTML page from the server.
 
- ## useState
+## Rendering strategies
 
-   - Never create state variable outside of the component
-   - Local state varibale inside the functional component
-   - Try to call the Hook at the top level of your React function
-   - Never create the useStaet Hook inside if Else or Switch statement, for loop, function
+- **SSR (server-side rendering)** — HTML is generated on the server, which helps SEO and first load (for example Next.js).
+- **CSR (client-side rendering)** — the browser downloads a minimal HTML page and renders content with JavaScript; typical for SPAs.
+- **SPA (single-page application)** — the app loads once and updates content without full page reloads (for example Gmail or Trello).
 
+## Lazy loading
 
-## Short Cut to Create The component
+Also called chunking, code splitting or dynamic bundling: large parts of the app are split into separate bundles and loaded only when needed with `React.lazy(() => import(...))` wrapped in `<Suspense>`.
 
- - rafce: React Arrow Function Component with Export
- - rafc: React Arrow Function Component.
- - fcc: Function Component with Class
- - fccs: Function Component with Class and State
- - fccp: Function Component with Class, State and Props
+## Component snippet shortcuts (ES7+ snippets)
 
-  ## What is Router and React Router DOM
+- `rafce` — React arrow function component with export
+- `rafc` — React arrow function component
+- `rfc` — React function component
+- `rcc` — React class component
 
-  - Router: A mechanism to define and manage navigation in applications, allowing the display of specific components based on U RL changes.
-  - React Router DOM: A library for implementing routing in React applications, providing components like ```<BrowserRouter>```, ```<Route>```, and ```<Link>``` for navigation and rendering
+## Author
 
-  ## What is useRouteError
-
-  - A React Router DOM hook used to fetch error data from the ErrorBoundary during routing, helping display custom error messages or fallback UI.
-
-  ## What are the types of Routing
-
-  - Static Routing: Defined at build time, routes don't change dynamically.
-  - Dynamic Routing: Routes change dynamically based on user actions or data, defined at runtime.
-
-  ## What is Dynamic Routing and How to Do that in React
-
-  - Dynamic Routing: Adapts routes dynamically during runtime, often based on user input or API data.
-  - ```<Route path="/product/:id" element={<Product />} /> const { id } = useParams();```
-
-  ## What is Client Side Routing
-
-  - Routing managed in the browser, where URL changes don't trigger server requests but instead load content dynamically using JavaScript.
-
-  ## What is Server side Routing
-
-  - Routing managed on the server, where each URL request fetches a new HTML page from the server
-
-  ## What is SSRendering
-
-  - SSR: Generates the HTML on the server and sends it to the browser. Improves SEO and initial page load time.
-  -  Example: Frameworks like Next.js.
-
-  ## What is CSRendering 
-
-  - CSR: Renders content in the browser after downloading a minimal HTML page and loading JavaScript. Suitable for SPAs.
-
-  ## What is SPA
-  
-  - A web application where all content is dynamically loaded without refreshing the page, providing a seamless user experience.
-  - Example: Gmail or Trello
+Built by Sulthanul Arief — WebFarm Technovate (https://webfarmtech.com) · https://arief.pro
